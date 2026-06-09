@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💕 Bruno Nathan & Ana Beatriz — 12 de Junho</title>
+
+  <!-- M5: OG / Share meta -->
+  <meta property="og:title"       content="💕 Uma surpresa de Bruno Nathan pra você, Ana Beatriz">
+  <meta property="og:description" content="Bruno Nathan preparou uma surpresinha — você já pode escolher o que a gente vai fazer no Dia dos Namorados!">
+  <meta property="og:type"        content="website">
+
+  <!-- M5: Favicon coração -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+
+  <!-- M1: Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- M4: Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans:  ['Lato', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── M1: Design Tokens ──────────────────────── */
+    :root {
+      --wine:       #7b1a2e;
+      --rose-deep:  #c2185b;
+      --rose:       #e91e8c;
+      --rose-light: #f48fb1;
+      --rose-pale:  #fce4ec;
+      --rose-ultra: #fff0f5;
+      --gold:       #c9943a;
+      --cream:      #fff8f2;
+      --text-dark:  #3d0c11;
+      --text-mid:   #7b1a2e;
+      --text-soft:  #9c3a4a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ── M1: Background animado ─────────────────── */
+    body {
+      font-family: 'Lato', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rose-pale);
+      background-image:
+        linear-gradient(135deg, rgba(252,228,236,1) 0%, rgba(248,187,217,.85) 40%, rgba(225,190,231,.65) 70%, rgba(252,228,236,1) 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      overflow-x: hidden;
+    }
+
+    /* Respeita preferência de movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ── M1: Corações flutuantes ────────────────── */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .h-float {
+      position: absolute;
+      bottom: -80px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg) scale(.85);   opacity: 0;   }
+      10%  { opacity: .35; }
+      85%  { opacity: .15; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* ── M1: Card principal ─────────────────────── */
+    .card {
+      background: rgba(255, 248, 242, .95);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(244, 143, 177, .32);
+      border-radius: 2rem;
+      box-shadow:
+        0 24px 64px rgba(123, 26, 46, .13),
+        0 4px 16px rgba(0,0,0,.06);
+      width: 100%;
+      max-width: 420px;
+      padding: 2.25rem 2rem;
+    }
+
+    /* ── M2: Animações de transição entre telas ─── */
+    .slide-fwd {
+      animation: slideFwd .42s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .slide-bck {
+      animation: slideBck .42s cubic-bezier(.34,1.56,.64,1) both;
+    }
+
+    @keyframes slideFwd {
+      from { opacity: 0; transform: translateX(48px); }
+      to   { opacity: 1; transform: translateX(0);    }
+    }
+    @keyframes slideBck {
+      from { opacity: 0; transform: translateX(-48px); }
+      to   { opacity: 1; transform: translateX(0);     }
+    }
+
+    /* ── M1: Coração pulsante (intro) ───────────── */
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1);    }
+      50%      { transform: scale(1.12); }
+    }
+
+    .pulse-heart {
+      display: inline-block;
+      animation: pulseHeart 1.6s ease-in-out infinite;
+      cursor: pointer;
+      transition: transform .12s ease;
+    }
+
+    /* ── M2: Barra de progresso ─────────────────── */
+    .prog-bar   { display: flex; gap: 5px; align-items: center; }
+    .prog-heart { font-size: 1.05rem; transition: opacity .3s; color: var(--rose-deep); }
+    .prog-heart.off { opacity: .2; filter: grayscale(.5); }
+
+    /* ── M1: Botão de opção ─────────────────────── */
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      width: 100%;
+      min-height: 52px;
+      padding: .85rem 1.1rem;
+      border: 2px solid rgba(194,24,91,.15);
+      border-radius: 1rem;
+      background: linear-gradient(135deg, #fff0f5, #fce4ec);
+      color: var(--wine);
+      font-family: 'Lato', system-ui, sans-serif;
+      font-size: .975rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: background .22s ease, border-color .22s ease,
+                  transform .18s ease, box-shadow .22s ease, color .22s ease;
+    }
+
+    .opt-btn:hover,
+    .opt-btn:focus-visible {
+      background: linear-gradient(135deg, #c2185b, #e91e8c);
+      border-color: var(--rose-deep);
+      color: #fff;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(194,24,91,.28);
+      outline: none;
+    }
+
+    .opt-btn:active { transform: translateY(0) scale(.99); }
+
+    .opt-emoji { font-size: 1.45rem; flex-shrink: 0; line-height: 1; }
+
+    /* ── M1: Botão primário ─────────────────────── */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      padding: .85rem 1.5rem;
+      background: linear-gradient(135deg, #c2185b, #e91e8c);
+      color: #fff;
+      border: none;
+      border-radius: 1rem;
+      font-family: 'Lato', system-ui, sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .02em;
+      transition: transform .18s ease, box-shadow .22s ease;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(194,24,91,.38);
+      outline: none;
+    }
+
+    .btn-primary:active { transform: translateY(0); }
+
+    /* ── M1: Botão secundário ───────────────────── */
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: .75rem 1.5rem;
+      background: transparent;
+      color: var(--rose-deep);
+      border: 2px solid rgba(194,24,91,.28);
+      border-radius: 1rem;
+      font-family: 'Lato', system-ui, sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background: rgba(194,24,91,.07);
+      border-color: var(--rose-deep);
+      outline: none;
+    }
+
+    /* ── M2: Botão voltar ───────────────────────── */
+    .btn-back {
+      background: none;
+      border: none;
+      color: var(--rose-deep);
+      font-family: 'Lato', system-ui, sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+      opacity: .65;
+      transition: opacity .2s;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-back:hover, .btn-back:focus-visible { opacity: 1; outline: none; }
+
+    /* ── M4: Card de citação (resultado) ────────── */
+    .quote-card {
+      background: linear-gradient(135deg, #fce4ec, #fff0f5);
+      border-left: 3px solid var(--rose-deep);
+      border-radius: .85rem;
+      padding: 1rem 1.15rem;
+    }
+
+    /* ── M5: Easter egg overlay ─────────────────── */
+    .egg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(61,12,17,.75);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      animation: fadeIn .3s ease;
+    }
+    .egg-overlay.open { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ── M1: Tipografia helpers ─────────────────── */
+    .t-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--wine);
+      line-height: 1.35;
+    }
+
+    .t-sub {
+      font-family: 'Lato', system-ui, sans-serif;
+      color: var(--text-soft);
+      line-height: 1.65;
+    }
+
+    .t-caption {
+      font-family: 'Lato', system-ui, sans-serif;
+      color: var(--rose-deep);
+      font-size: .75rem;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- M1: Corações flutuantes -->
+  <div class="hearts-bg" id="heartsBg" aria-hidden="true"></div>
+
+  <!-- App -->
+  <main id="app" class="relative z-10 w-full flex justify-center px-4 py-8" role="main"></main>
+
+  <!-- M5: Easter egg overlay -->
+  <div id="eggOverlay" class="egg-overlay" role="dialog" aria-modal="true" aria-label="Mensagem secreta">
+    <div class="card slide-fwd" style="max-width:340px; text-align:center;">
+      <p style="font-size:3.5rem; margin-bottom:1rem;">🤫</p>
+      <h2 class="t-title" style="font-size:1.4rem; margin-bottom:.9rem;">Mensagem Secreta</h2>
+      <blockquote class="quote-card" style="margin-bottom:1.25rem; text-align:left;">
+        <p class="t-sub" style="font-style:italic; font-size:.9rem; color:var(--wine);">
+          "Cada dia ao seu lado é melhor que o anterior. Você é minha casa, meu lar e meu maior presente. Te amo infinito, Ana Beatriz."
+        </p>
+        <p class="t-caption" style="margin-top:.6rem;">— Bruno Nathan 🌹</p>
+      </blockquote>
+      <button class="btn-primary" onclick="closeEgg()">Fechar 💕</button>
+    </div>
+  </div>
+
+  <script>
+  'use strict';
+
+  /* ── M1: Corações flutuantes ──────────────────── */
+  (function spawnHearts() {
+    const bg    = document.getElementById('heartsBg');
+    const chars = ['❤️','💕','💗','💓','🩷','💖','🌹'];
+    for (let i = 0; i < 20; i++) {
+      const el = document.createElement('span');
+      el.className   = 'h-float';
+      el.textContent = chars[i % chars.length];
+      el.setAttribute('aria-hidden', 'true');
+      el.style.left              = `${Math.random() * 100}%`;
+      el.style.fontSize          = `${.7 + Math.random() * 1.6}rem`;
+      el.style.animationDuration = `${9 + Math.random() * 13}s`;
+      el.style.animationDelay    = `${Math.random() * 12}s`;
+      bg.appendChild(el);
+    }
+  })();
+
+  /* ── M2: Dados dos estados ────────────────────── */
+  const STATES = {
+
+    intro: { type: 'intro' },
+
+    /* Perguntas ──────────────────────────────────── */
+    q_carro: {
+      type: 'question', progress: 1,
+      question: 'Primeira pergunta importante...',
+      subtitle:  'Você acha que o carro vai estar pronto no Dia dos Namorados? 🚗',
+      options: [
+        { emoji: '✅', text: 'Acho que sim, vai estar pronto!', next: 'q_tipo_com_carro' },
+        { emoji: '😅', text: 'Provavelmente não...',            next: 'q_sair_ou_casa'   },
+      ],
+    },
+
+    q_tipo_com_carro: {
+      type: 'question', progress: 2,
+      question: 'Ótimo! A cidade vai ser nossa! 🎉',
+      subtitle:  'O que você quer fazer no nosso Dia dos Namorados?',
+      options: [
+        { emoji: '🛍️', text: 'Passear no shopping',       next: 'r_shopping'      },
+        { emoji: '🍬', text: 'Comer algo docinho',         next: 'r_cantinho_doce' },
+        { emoji: '🍔', text: 'Um belo hamburguer',         next: 'r_parrilos'      },
+        { emoji: '🌽', text: 'Comida típica gostosa',      next: 'q_comida_tipica' },
+        { emoji: '🍽️', text: 'Jantar romântico especial', next: 'r_toa_toa'       },
+      ],
+    },
+
+    q_comida_tipica: {
+      type: 'question', progress: 3,
+      question: 'Que delícia! 😍',
+      subtitle:  'Você prefere pamonha ou espetinho?',
+      options: [
+        { emoji: '🌽', text: 'Pamonha quentinha', next: 'r_pamonha'   },
+        { emoji: '🍢', text: 'Espetinho na brasa', next: 'r_espetinho' },
+      ],
+    },
+
+    q_sair_ou_casa: {
+      type: 'question', progress: 2,
+      question: 'Tudo bem, a gente se vira! 😄',
+      subtitle:  'Prefere sair pertinho de casa ou um date especial em casa no Dia dos Namorados?',
+      options: [
+        { emoji: '🛵', text: 'Sair pertinho',             next: 'q_pizza_ou_lanche' },
+        { emoji: '🏠', text: 'Date em casa, mais íntimo', next: 'q_date_casa'        },
+      ],
+    },
+
+    q_pizza_ou_lanche: {
+      type: 'question', progress: 3,
+      question: 'Boa escolha! Então a gente sai! ✨',
+      subtitle:  'O que você prefere?',
+      options: [
+        { emoji: '🍕', text: 'Uma pizza gostosa',    next: 'r_pizza'    },
+        { emoji: '🍔', text: 'Um lanche caprichado', next: 'r_pit_stop' },
+      ],
+    },
+
+    q_date_casa: {
+      type: 'question', progress: 3,
+      question: 'Date em casa é o melhor! 🏠',
+      subtitle:  'O que te dá mais vontade hoje?',
+      options: [
+        { emoji: '🍔', text: 'Hamburguer artesanal + vinho', next: 'r_hamburger_casa' },
+        { emoji: '🍝', text: 'Lasanha quentinha + vinho',    next: 'r_lasanha_casa'   },
+        { emoji: '🔥', text: 'Churrasco na brasa + vinho',   next: 'r_churrasco_casa' },
+      ],
+    },
+
+    /* Depois do date 👀 ──────────────────────────── */
+    q_depois: {
+      type: 'question', progress: 3,
+      question: 'E depois do date... 👀',
+      subtitle:  'O que vai rolar mais tarde, hein?',
+      options: [
+        { emoji: '🔥', text: 'Um sexo gostoso',           next: 'r_sexo'  },
+        { emoji: '😈', text: 'Um 69 em delícia',           next: 'r_69'    },
+        { emoji: '😌', text: 'Uma sentada na rede',        next: 'r_rede'  },
+        { emoji: '🚗', text: 'Um joguinho dentro do carro', next: 'r_carro' },
+      ],
+    },
+
+    r_sexo: {
+      type: 'result_final',
+      emoji: '🔥',
+      title: 'Decisão tomada!',
+      message: 'Date perfeito + noite ainda melhor. Combinação aprovada pela Ana Beatriz. 😏',
+      loveMessage: 'Bora fazer esse programa completo do começo ao fim, meu amor. Te amo demais. 💕',
+    },
+    r_69: {
+      type: 'result_final',
+      emoji: '😈',
+      title: 'Clássica parceria!',
+      message: 'Um 69 em delícia pra fechar a noite com chave de ouro. Nada melhor que isso! 👀',
+      loveMessage: 'Você e suas escolhas... te amo mais que tudo, Ana Beatriz. 💕',
+    },
+    r_rede: {
+      type: 'result_final',
+      emoji: '😌',
+      title: 'Ah, a rede...',
+      message: 'Sentada na rede juntinhos, depois de um date incrível. Isso sim é vida! ☁️',
+      loveMessage: 'Nos balançar na rede e ficar conversando até tarde é o meu programa favorito. 💕',
+    },
+    r_carro: {
+      type: 'result_final',
+      emoji: '🚗',
+      title: 'Joguinho no carro!',
+      message: 'Aquele esquentinho especial dentro do carro... um clássico do casal! 😂💕',
+      loveMessage: 'Com você até joguinho no carro vira a coisa mais gostosa do mundo. Te amo, Ana Beatriz! 💕',
+    },
+
+    /* Resultados ─────────────────────────────────── */
+    r_shopping: {
+      type: 'result', progress: 3,
+      emoji: '🛍️', place: 'Shopping Cidade Luz', city: 'Guarabira, PB',
+      description: 'Uma tarde de passeio, aquele sorvetinho, ver vitrines e curtir o momento juntos. Sem pressa, só aproveitando!',
+      loveMessage: 'Ana Beatriz, você merece esse passeio e muito mais. Mal posso esperar pra te ver feliz na sexta!',
+    },
+    r_cantinho_doce: {
+      type: 'result', progress: 3,
+      emoji: '🍬', place: 'Cantinho Doce', city: 'Guarabira, PB',
+      description: 'Para adoçar nosso Dia dos Namorados com aquele docinho gostoso que você tanto merece!',
+      loveMessage: 'Doce igual a você, Ana Beatriz — que é a coisa mais gostosa da minha vida!',
+    },
+    r_parrilos: {
+      type: 'result', progress: 3,
+      emoji: '🍔', place: 'Parrilos Hamburgueria', city: 'Guarabira, PB',
+      description: 'Um hamburguer incrível para um casal incrível. Combinação perfeita!',
+      loveMessage: 'Bruno Nathan + Ana Beatriz é a combinação perfeita. Na sexta a gente vai provar isso! 😄',
+    },
+    r_pamonha: {
+      type: 'result', progress: 3,
+      emoji: '🌽', place: 'Casa da Pamonha', city: 'Pirpirituba, PB',
+      description: 'Pamonha quentinha e gostosa, do jeito que você merece! Uma comida que abraça a alma.',
+      loveMessage: 'Um programa diferente e especial, assim como você é especial pra mim!',
+    },
+    r_espetinho: {
+      type: 'result', progress: 3,
+      emoji: '🍢', place: 'Espetinho de Dell', city: 'Pirpirituba, PB',
+      description: 'Espetinho na brasa, aquele gostinho incrível ao ar livre com a pessoa que você ama!',
+      loveMessage: 'Tudo fica mais gostoso quando tô do seu lado, Ana Beatriz. Sempre assim.',
+    },
+    r_toa_toa: {
+      type: 'result', progress: 3,
+      emoji: '🍽️', place: 'Restaurante Toa Toa', city: 'Belém, PB',
+      description: 'Um jantar especial para celebrar a gente. Nada menos do que o melhor para o melhor Dia dos Namorados!',
+      loveMessage: 'Ana Beatriz, você merece o melhor sempre. Na sexta vai ser o nosso jantar mais especial! 🥂',
+    },
+    r_pizza: {
+      type: 'result', progress: 3,
+      emoji: '🍕', place: 'Pizzaria Sabor da Serra', city: 'Serra da Raiz, PB',
+      description: 'Uma pizza deliciosa, pertinho de casa, sem complicação e com muito amor!',
+      loveMessage: 'Simples assim: você, eu e uma pizza. Perfeito demais!',
+    },
+    r_pit_stop: {
+      type: 'result', progress: 3,
+      emoji: '🍔', place: 'Pit Stop', city: 'Sertãozinho, PB',
+      description: 'Um lanchinho gostoso pertinho de casa. O que importa é estar junto e se divertir!',
+      loveMessage: 'Ana Beatriz, com você do meu lado qualquer lugar vira o melhor do mundo!',
+    },
+    r_hamburger_casa: {
+      type: 'result', progress: 3,
+      emoji: '🍔', place: 'Date em Casa', city: '🏠 Nossa casinha',
+      description: 'Hamburguer artesanal caprichado + uma taça de vinho. Juntos, do nosso jeito especial!',
+      loveMessage: 'Vou caprichar no hamburguer pra você na sexta, Ana Beatriz! Bruno Nathan na cozinha com muito amor. 🍔',
+    },
+    r_lasanha_casa: {
+      type: 'result', progress: 3,
+      emoji: '🍝', place: 'Date em Casa', city: '🏠 Nossa casinha',
+      description: 'Lasanha quentinha feita com amor + vinho. Uma noite aconchegante e muito especial!',
+      loveMessage: 'Ana Beatriz, na sexta vou fazer a lasanha mais gostosa que você já comeu. Promessa de Bruno Nathan! 🍝',
+    },
+    r_churrasco_casa: {
+      type: 'result', progress: 3,
+      emoji: '🔥', place: 'Date em Casa', city: '🏠 Nossa casinha',
+      description: 'Churrasco caprichado na brasa + vinho. O melhor dos dois mundos em casa!',
+      loveMessage: 'Na sexta: churrasco do Bruno Nathan + Ana Beatriz + vinho = a combinação mais perfeita que existe! 🔥',
+    },
+  };
+
+  /* ── App state ──────────────────────────────────── */
+  let current    = 'intro';
+  let navHistory = [];
+  let eggClicks  = 0;
+
+  /* ── Helpers ─────────────────────────────────────── */
+  function esc(s) {
+    const d = document.createElement('div');
+    d.textContent = s;
+    return d.innerHTML;
+  }
+
+  function progHTML(filled) {
+    return [1,2,3].map(i =>
+      `<span class="prog-heart${i <= filled ? '' : ' off'}" aria-hidden="true">♥</span>`
+    ).join('');
+  }
+
+  /* ── Countdown até 12/06/2026 ─────────────────────── */
+  const TARGET = new Date('2026-06-12T00:00:00');
+
+  function getCountdown() {
+    const now  = new Date();
+    const diff = TARGET - now;
+    if (diff <= 0) return null;
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000)  / 60000);
+    const secs  = Math.floor((diff % 60000)    / 1000);
+    return { days, hours, mins, secs };
+  }
+
+  function countdownHTML(c) {
+    if (!c) return `<p class="t-sub" style="font-size:.9rem;">O grande dia chegou! 🎉</p>`;
+    return `
+      <div style="display:flex; gap:.6rem; justify-content:center; margin-bottom:1.5rem;">
+        ${[
+          [c.days,  'dias'    ],
+          [c.hours, 'horas'   ],
+          [c.mins,  'minutos' ],
+          [c.secs,  'segundos'],
+        ].map(([v, l]) => `
+          <div style="
+            background: linear-gradient(135deg, #c2185b, #e91e8c);
+            border-radius: .75rem;
+            padding: .5rem .65rem;
+            min-width: 52px;
+            text-align: center;
+          ">
+            <span style="
+              display:block;
+              font-family:'Playfair Display',serif;
+              font-size:1.35rem;
+              font-weight:700;
+              color:#fff;
+              line-height:1;
+            " id="cd-${l}">${String(v).padStart(2,'0')}</span>
+            <span style="
+              display:block;
+              font-family:'Lato',sans-serif;
+              font-size:.55rem;
+              color:rgba(255,255,255,.8);
+              text-transform:uppercase;
+              letter-spacing:.05em;
+              margin-top:2px;
+            ">${l}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  let cdInterval = null;
+
+  function startCountdown() {
+    if (cdInterval) clearInterval(cdInterval);
+    cdInterval = setInterval(() => {
+      const c = getCountdown();
+      if (!c) { clearInterval(cdInterval); return; }
+      const ids = [['dias',c.days],['horas',c.hours],['minutos',c.mins],['segundos',c.secs]];
+      ids.forEach(([id, val]) => {
+        const el = document.getElementById(`cd-${id}`);
+        if (el) el.textContent = String(val).padStart(2,'0');
+      });
+    }, 1000);
+  }
+
+  /* ── M1/M3: Render — Intro ───────────────────────── */
+  function renderIntro() {
+    const c = getCountdown();
+    return `
+      <div class="card slide-fwd" style="text-align:center;">
+
+        <!-- Foto do casal + coração sobrepostos -->
+        <div style="position:relative; display:inline-block; margin-bottom:1.25rem;">
+          <div style="
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,148,58,.25), 0 8px 24px rgba(123,26,46,.2);
+            margin: 0 auto;
+          ">
+            <img
+              src="84840D6E-827D-408E-B221-7E2D0750F91E_1_105_c.jpeg"
+              alt="Bruno Nathan e Ana Beatriz"
+              style="width:100%; height:100%; object-fit:cover; object-position: center top;"
+            >
+          </div>
+          <span
+            id="mainHeart"
+            class="pulse-heart"
+            style="
+              position: absolute;
+              bottom: -6px;
+              right: -6px;
+              font-size: 1.75rem;
+              line-height: 1;
+              cursor: pointer;
+              background: var(--cream);
+              border-radius: 50%;
+              padding: 2px;
+            "
+            onclick="heartClick()"
+            role="button"
+            tabindex="0"
+            aria-label="Coração surpresa — clique 3x para uma mensagem secreta"
+            onkeydown="if(event.key==='Enter'||event.key===' ')heartClick()"
+          >💕</span>
+        </div>
+
+        <h1 class="t-title" style="font-size:1.85rem; margin-bottom:.6rem;">
+          Olá, Ana Beatriz! 🌹
+        </h1>
+
+        <p class="t-sub" style="margin-bottom:1.25rem; font-size:.95rem;">
+          Nossa sexta-feira especial está chegando... 🌹
+        </p>
+
+        ${countdownHTML(c)}
+
+        <p class="t-sub" style="margin-bottom:1.75rem; font-size:.92rem; font-style:italic;">
+          Que tal já ir escolhendo o que a gente vai fazer nesse dia tão especial? 💕
+        </p>
+
+        <button class="btn-primary" onclick="goTo('q_carro')">
+          Escolher o programa ✨
+        </button>
+
+        <p style="margin-top:1.5rem; font-size:.7rem; color:var(--rose-deep); opacity:.5; font-family:'Lato',sans-serif;">
+          Com todo meu amor — Bruno Nathan 🌹
+        </p>
+      </div>
+    `;
+  }
+
+  /* ── M2/M3: Render — Pergunta ────────────────────── */
+  function renderQuestion(state) {
+    const backBtn = navHistory.length
+      ? `<button class="btn-back" onclick="goBack()" aria-label="Voltar">← Voltar</button>`
+      : `<span></span>`;
+
+    const opts = state.options.map(o => `
+      <button class="opt-btn" onclick="goTo('${esc(o.next)}')" type="button">
+        <span class="opt-emoji" aria-hidden="true">${o.emoji}</span>
+        <span>${esc(o.text)}</span>
+      </button>
+    `).join('');
+
+    return `
+      <div class="card slide-fwd">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          ${backBtn}
+          <div class="prog-bar"
+               role="progressbar"
+               aria-label="Progresso: etapa ${state.progress} de 3"
+               aria-valuenow="${state.progress}"
+               aria-valuemin="1"
+               aria-valuemax="3">
+            ${progHTML(state.progress)}
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-bottom:1.4rem;">
+          <h2 class="t-title" style="font-size:1.3rem; margin-bottom:.5rem;">${esc(state.question)}</h2>
+          <p class="t-sub" style="font-size:.95rem;">${esc(state.subtitle)}</p>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:.7rem;">
+          ${opts}
+        </div>
+      </div>
+    `;
+  }
+
+  /* ── M4: Render — Resultado ──────────────────────── */
+  function renderResult(state) {
+    return `
+      <div class="card slide-fwd" style="text-align:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+          <button class="btn-back" onclick="goBack()" aria-label="Voltar">← Voltar</button>
+          <div class="prog-bar"
+               role="progressbar"
+               aria-label="Progresso: etapa 3 de 3"
+               aria-valuenow="3"
+               aria-valuemin="1"
+               aria-valuemax="3">
+            ${progHTML(3)}
+          </div>
+        </div>
+
+        <div style="font-size:4rem; line-height:1.1; margin-bottom:1rem;" aria-hidden="true">${state.emoji}</div>
+
+        <h2 class="t-title" style="font-size:1.6rem; margin-bottom:.2rem;">${esc(state.place)}</h2>
+        <p class="t-caption" style="margin-bottom:1rem;">📍 ${esc(state.city)}</p>
+
+        <p class="t-sub" style="font-size:.94rem; margin-bottom:1.1rem; text-align:left;">
+          ${esc(state.description)}
+        </p>
+
+        <blockquote class="quote-card" style="margin-bottom:1.5rem; text-align:left;">
+          <p class="t-sub" style="font-style:italic; font-size:.88rem; color:var(--wine);">
+            "${esc(state.loveMessage)}" 💕
+          </p>
+          <p class="t-caption" style="margin-top:.5rem;">— Bruno Nathan 🌹</p>
+        </blockquote>
+
+        <button class="btn-primary" onclick="celebrateAndContinue()" style="margin-bottom:.65rem;" type="button">
+          Esse vai ser o nosso rolê! 🎉
+        </button>
+
+        <button class="btn-secondary" onclick="goBack()" type="button">
+          Quero ver outra opção
+        </button>
+      </div>
+    `;
+  }
+
+  /* ── Render — Resultado final (depois do date) ───── */
+  function renderResultFinal(state) {
+    return `
+      <div class="card slide-fwd" style="text-align:center;">
+        <div style="font-size:4.5rem; margin-bottom:1rem; line-height:1;" aria-hidden="true">${state.emoji}</div>
+
+        <h2 class="t-title" style="font-size:1.55rem; margin-bottom:.85rem;">
+          ${esc(state.title)}
+        </h2>
+
+        <p class="t-sub" style="font-size:.95rem; margin-bottom:1.1rem;">
+          ${esc(state.message)}
+        </p>
+
+        <blockquote class="quote-card" style="margin-bottom:1.6rem; text-align:left;">
+          <p class="t-sub" style="font-style:italic; font-size:.88rem; color:var(--wine);">
+            "${esc(state.loveMessage)}"
+          </p>
+          <p class="t-caption" style="margin-top:.5rem;">— Bruno Nathan 🌹</p>
+        </blockquote>
+
+        <button class="btn-primary" onclick="reiniciar()" style="margin-bottom:.65rem;" type="button">
+          Recomeçar do início 💕
+        </button>
+
+        <button class="btn-secondary" onclick="goBack()" type="button">
+          Mudar essa escolha 😏
+        </button>
+      </div>
+    `;
+  }
+
+  /* ── M2: Render principal ───────────────────────── */
+  function render(stateId, dir = 'fwd') {
+    const state = STATES[stateId];
+    if (!state) return;
+
+    if (cdInterval) { clearInterval(cdInterval); cdInterval = null; }
+
+    let html = '';
+    if (state.type === 'intro')        html = renderIntro();
+    if (state.type === 'question')     html = renderQuestion(state);
+    if (state.type === 'result')       html = renderResult(state);
+    if (state.type === 'result_final') html = renderResultFinal(state);
+
+    if (dir === 'bck') html = html.replace('slide-fwd', 'slide-bck');
+
+    document.getElementById('app').innerHTML = html;
+
+    if (state.type === 'intro') startCountdown();
+  }
+
+  /* ── M2: Navegação ──────────────────────────────── */
+  function goTo(stateId) {
+    navHistory.push(current);
+    current = stateId;
+    render(stateId, 'fwd');
+  }
+
+  function goBack() {
+    if (!navHistory.length) return;
+    current = navHistory.pop();
+    render(current, 'bck');
+  }
+
+  /* ── M4: Confetti ───────────────────────────────── */
+  function celebrate() {
+    const opts = {
+      colors: ['#c2185b','#e91e8c','#f48fb1','#fce4ec','#c9943a','#fff','#7b1a2e'],
+      shapes: ['circle','square'],
+      scalar: 1.1,
+    };
+    confetti({ ...opts, particleCount: 80, spread: 70, origin: { y: .6 } });
+    setTimeout(() => {
+      confetti({ ...opts, particleCount: 45, angle: 60,  spread: 55, origin: { x: 0 } });
+      confetti({ ...opts, particleCount: 45, angle: 120, spread: 55, origin: { x: 1 } });
+    }, 320);
+  }
+
+  function celebrateAndContinue() {
+    celebrate();
+    setTimeout(() => goTo('q_depois'), 1400);
+  }
+
+  function reiniciar() {
+    navHistory = [];
+    current    = 'intro';
+    render('intro', 'bck');
+  }
+
+  /* ── M5: Easter egg ─────────────────────────────── */
+  function heartClick() {
+    eggClicks++;
+    const el = document.getElementById('mainHeart');
+    if (el) {
+      el.style.transform = 'scale(1.45)';
+      setTimeout(() => { el.style.transform = ''; }, 200);
+    }
+    if (eggClicks >= 3) { eggClicks = 0; openEgg(); }
+  }
+
+  function openEgg() {
+    const ov = document.getElementById('eggOverlay');
+    ov.classList.add('open');
+    ov.querySelector('button').focus();
+  }
+
+  function closeEgg() {
+    document.getElementById('eggOverlay').classList.remove('open');
+  }
+
+  document.getElementById('eggOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeEgg();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeEgg();
+  });
+
+  /* ── M5: Share ──────────────────────────────────── */
+  function share() {
+    const url = window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: '💕 Surpresa do Dia dos Namorados', url });
+    } else {
+      navigator.clipboard.writeText(url)
+        .then(() => alert('Link copiado! 💕'))
+        .catch(() => alert('Copie o link: ' + url));
+    }
+  }
+
+  /* ── Boot ───────────────────────────────────────── */
+  render('intro', 'fwd');
+
+  </script>
+</body>
+</html>
